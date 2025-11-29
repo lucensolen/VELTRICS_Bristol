@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTRIX // Artist Callout</title>
+
+<style>
+body{
+ margin:0;
+ background:#f5f5f5;
+ color:#0f172a;
+ font-family:'Inter',sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ opacity:0;
+ animation:fadeIn 1.5s ease forwards;
+ overflow:hidden;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+.beam{
+ position:absolute;
+ width:2px;
+ height:80vh;
+ left:50%;
+ transform:translateX(-50%);
+ background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(180,200,220,1) 40%,
+    rgba(0,0,0,0) 100%
+ );
+ opacity:1;
+}
+
+.container{
+ text-align:center;
+ z-index:2;
+ position:relative;
+ max-width:340px;
+ letter-spacing:2px;
+ opacity:0;
+ transform:translateY(10px);
+ animation:rise 1.4s ease forwards;
+ animation-delay:0.7s;
+}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+
+/* Title */
+h1{
+ font-size:1.7rem;
+ letter-spacing:0.38rem;
+ margin-bottom:6px;
+ text-transform:uppercase;
+ color:#111827;
+ text-shadow:
+ 0 1px 0 #ffffff,
+ 0 2px 3px rgba(0,0,0,0.2);
+}
+.subline{
+ font-size:0.85rem;
+ opacity:0.6;
+ letter-spacing:0.22rem;
+ margin-bottom:18px;
+}
+
+/* Inputs */
+.input-box{
+ margin-top:14px;
+}
+.input-box input,
+.input-box textarea {
+ width:100%;
+ padding:12px 14px;
+ background:#e5e7eb;
+ border:1px solid #9ca3af;
+ color:#111827;
+ font-size:0.88rem;
+ letter-spacing:1.5px;
+ margin-bottom:12px;
+}
+textarea {
+ height:100px;
+ resize:none;
+}
+
+/* Submit */
+.submit-btn{
+ margin-top:10px;
+ width:100%;
+ padding:12px;
+ background:transparent;
+ border:1px solid #111827;
+ color:#111827;
+ text-transform:uppercase;
+ letter-spacing:0.25rem;
+ cursor:pointer;
+ transition:0.2s ease;
+ font-size:0.82rem;
+}
+.submit-btn:hover{background:rgba(15,23,42,0.06);}
+
+/* success */
+@keyframes bluePulse {
+ 0% { opacity: 0.4; }
+ 50% { opacity: 1; }
+ 100% { opacity: 0.4; }
+}
+.success-msg{
+ display:none;
+ margin-top:20px;
+ font-size:1rem;
+ letter-spacing:3px;
+ color:#1d4ed8;
+ animation:bluePulse 2s infinite ease-in-out;
+}
+
+.back-btn{
+ margin-top:24px;
+ font-size:0.85rem;
+ color:#1f2937;
+ cursor:pointer;
+ opacity:0.8;
+}
+.back-btn:hover{opacity:1;}
+</style>
+</head>
+
+<body>
+
+<div class="beam"></div>
+
+<div class="container">
+
+    <h1>VELTRIX</h1>
+    <div class="subline">ARTIST CALL OUT</div>
+
+    <div class="input-box">
+        <input type="text" id="nameInput" placeholder="FULL NAME">
+        <input type="email" id="emailInput" placeholder="EMAIL">
+        <input type="text" id="phoneInput" placeholder="PHONE (OPTIONAL)">
+        <input type="text" id="mixInput" placeholder="MIX / GENRE">
+        <textarea id="noteInput" placeholder="NOTES / LINK / BIO"></textarea>
+    </div>
+
+    <button class="submit-btn" id="submitBtn">SUBMIT</button>
+
+    <div class="success-msg" id="successMsg">SUBMITTED</div>
+
+    <div class="back-btn" id="backBtn">BACK</div>
+
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyQYqBxBVmxke49H8sqyz2qlccGR1FMlY0JDDSmTx1wecmkPU13wyNYIYB2qD-EfBn0/exec";
+
+/* Restore or generate same ID used in Gate + Chamber */
+let USER_ID = localStorage.getItem("veltrix.bristol.id");
+if (!USER_ID) {
+    USER_ID = "veltrix_bristol_" + Math.random().toString(36).substring(2) + Date.now();
+    localStorage.setItem("veltrix.bristol.id", USER_ID);
+}
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+
+    const name  = document.getElementById("nameInput").value.trim();
+    const email = document.getElementById("emailInput").value.trim();
+    const phone = document.getElementById("phoneInput").value.trim();
+    const mix   = document.getElementById("mixInput").value.trim();
+    const note  = document.getElementById("noteInput").value.trim();
+
+    fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            id: USER_ID,
+            email: email,
+            phone: phone,
+            name: name,
+            gate: "VELTRIX Bristol – ArtistCallout",
+            mix: mix,
+            note: note
+        })
+    });
+
+    document.getElementById("successMsg").style.display = "block";
+
+    document.getElementById("submitBtn").style.display = "none";
+});
+
+document.getElementById("backBtn").addEventListener("click", () => {
+    window.location.href = "gate2.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTRIX // Gate 0.2</title>
+
+<style>
+body{
+ margin:0;
+ background:#f5f5f5;
+ color:#0f172a;
+ font-family:'Inter',sans-serif;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ height:100vh;
+ opacity:0;
+ animation:fadeIn 1.5s ease forwards;
+ overflow:hidden;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* clean spine */
+.beam{
+ position:absolute;
+ width:2px;
+ height:80vh;
+ left:50%;
+ transform:translateX(-50%);
+ background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0%,
+    rgba(180,200,220,0.9) 35%,
+    rgba(0,0,0,0) 100%
+ );
+ opacity:1;
+}
+
+.container{
+ text-align:center;
+ z-index:1;
+ position:relative;
+ letter-spacing:2px;
+}
+
+/* Logo / gate title */
+.container h1{
+ font-size:1.8rem;
+ margin-bottom:4px;
+ letter-spacing:0.38rem;
+ text-transform:uppercase;
+ color:#111827;
+ text-shadow:
+ 0 1px 0 #ffffff,
+ 0 2px 2px rgba(0,0,0,0.14);
+}
+.subline{
+ font-size:0.85rem;
+ opacity:0.7;
+ letter-spacing:0.22rem;
+ margin-bottom:18px;
+}
+
+/* reveal timing */
+.reveal{opacity:0;transform:translateY(8px);animation:upFade 1.2s ease forwards;}
+@keyframes upFade{to{opacity:1;transform:translateY(0);}}
+.delay1{animation-delay:0.3s;} .delay2{animation-delay:0.6s;}
+.delay3{animation-delay:0.9s;} .delay4{animation-delay:1.2s;}
+
+.info-block{
+ font-size:0.85rem;
+ margin-bottom:14px;
+}
+.info-block span{
+ filter:blur(3px);
+}
+
+/* buttons */
+.signup-btn{
+ margin-top:10px;
+ padding:8px 20px;
+ border:1px solid #111827;
+ background:transparent;
+ color:#111827;
+ cursor:pointer;
+ letter-spacing:2px;
+ transition:0.2s ease;
+ font-size:0.78rem;
+}
+.signup-btn:hover{background:rgba(15,23,42,0.06);}
+.locked {
+    border-color: #1d4ed8 !important;
+    color: #1d4ed8 !important;
+    pointer-events: none;
+}
+
+/* countdown */
+.countdown{
+ font-size:2.1rem;
+ margin:22px 0;
+ font-weight:bold;
+ letter-spacing:0.35rem;
+ font-family:"Courier New", monospace;
+ color:#0b1220;
+ position:relative;
+}
+
+/* access button */
+.access-btn{
+ padding:14px 34px;
+ font-size:0.88rem;
+ letter-spacing:0.2rem;
+ background:transparent;
+ border:1px solid #111827;
+ color:#111827;
+ cursor:pointer;
+ margin-top:6px;
+}
+.access-btn:hover{background:rgba(15,23,42,0.06);}
+
+/* overlay */
+.overlay{
+ position:fixed;
+ inset:0;
+ backdrop-filter:blur(6px);
+ background:rgba(0,0,0,0.35);
+ display:none;
+ justify-content:center;
+ align-items:center;
+ z-index:9999;
+}
+.signup-box{
+ background:rgba(245,245,245,0.97);
+ padding:30px;
+ border:1px solid #d1d5db;
+ width:300px;
+ text-align:center;
+ border-radius:8px;
+ position:relative;
+ z-index:10000;
+ color:#111827;
+ box-shadow:0 22px 40px rgba(15,23,42,0.35);
+}
+.signup-box h2{
+ letter-spacing:0.22rem;
+ font-size:1rem;
+ margin-bottom:6px;
+}
+.signup-box p{
+ font-size:0.8rem;
+ opacity:0.75;
+ margin-bottom:10px;
+}
+
+.signup-box input{
+ width:100%;
+ padding:10px;
+ margin-top:12px;
+ background:#f3f4f6;
+ border:1px solid #d1d5db;
+ color:#111827;
+ font-size:0.82rem;
+}
+.signup-box button{
+ margin-top:18px;
+ width:100%;
+ padding:12px;
+ background:#0f172a;
+ color:#f9fafb;
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
+ letter-spacing:0.14rem;
+}
+.close{
+ margin-top:12px;
+ color:#6b7280;
+ cursor:pointer;
+ font-size:0.8rem;
+}
+
+/* success pulse */
+@keyframes bluePulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+.success-pulse {
+    color: #1d4ed8;
+    letter-spacing: 3px;
+    margin-top: 16px;
+    animation: bluePulse 2s infinite ease-in-out;
+}
+
+#enterDirect{
+ margin-top:20px;
+ width:100%;
+ padding:12px;
+ background:#1d4ed8;
+ color:#e5e7eb;
+ border:none;
+ font-weight:bold;
+ cursor:pointer;
+ letter-spacing:0.16rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="beam"></div>
+
+<div class="container">
+    <h1 class="reveal delay1">VELTRIX</h1>
+    <div class="subline reveal delay2">BRISTOL // 2025</div>
+
+    <div class="info-block reveal delay3">
+        <strong>VENUE:</strong> <span>[LOCKED]</span><br>
+        <strong>DATE:</strong> <span>[LOCKED]</span><br>
+        <strong>TIME:</strong> <span>[LOCKED]</span><br>
+    </div>
+
+    <button class="signup-btn reveal delay3" id="openSignup">GET NOTIFIED</button>
+
+    <div class="countdown reveal delay3" id="countdown">00 : 00 : 00 : 00</div>
+
+    <button class="access-btn reveal delay4" id="accessBtn">ENTER CHAMBER</button>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="signup-box">
+        <h2 id="signupTitle">CONNECT</h2>
+        <p id="signupText">Lock your signal into the field.</p>
+
+        <div id="signupFields">
+            <input type="email" id="emailInput" placeholder="Email address">
+            <input type="text" id="phoneInput" placeholder="Phone (optional)">
+            <button id="submitSignup">SUBMIT</button>
+        </div>
+
+        <div id="successMessage" style="display:none; text-align:center;">
+            <div class="success-pulse">VELTRIX LOCKED</div>
+            <button id="enterDirect">ENTER CHAMBER</button>
+        </div>
+
+        <div class="close" id="closeOverlay">Close</div>
+    </div>
+</div>
+
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyQYqBxBVmxke49H8sqyz2qlccGR1FMlY0JDDSmTx1wecmkPU13wyNYIYB2qD-EfBn0/exec";
+
+/* Generate or restore unique ID for this user */
+let USER_ID = localStorage.getItem("veltrix.bristol.id");
+if (!USER_ID) {
+    USER_ID = "veltrix_bristol_" + Math.random().toString(36).substring(2) + Date.now();
+    localStorage.setItem("veltrix.bristol.id", USER_ID);
+}
+
+/* RESTORE LOCKED STATE */
+const notifBtn = document.getElementById("openSignup");
+
+if (localStorage.getItem("veltrix.bristol.notified") === "true") {
+    notifBtn.textContent = "LOCKED IN";
+    notifBtn.classList.add("locked");
+}
+
+/* SUBMIT SIGNUP */
+document.getElementById("submitSignup").addEventListener("click", () => {
+    const email = document.getElementById("emailInput").value.trim();
+    const phone = document.getElementById("phoneInput").value.trim();
+
+    fetch(API_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            id: USER_ID,
+            email: email,
+            phone: phone,
+            name: "",
+            gate: "VELTRIX Bristol – Gate 0.2",
+            mix: "",
+            note: ""
+        })
+    });
+
+    localStorage.setItem("veltrix.bristol.notified", "true");
+
+    document.getElementById("signupFields").style.display = "none";
+    document.getElementById("signupTitle").textContent = "TUNED";
+    document.getElementById("signupText").textContent = "";
+    document.getElementById("successMessage").style.display = "block";
+
+    notifBtn.textContent = "LOCKED IN";
+    notifBtn.classList.add("locked");
+});
+
+document.getElementById("enterDirect").addEventListener("click", () => {
+    window.location.href = "chamber.html";
+});
+
+/* overlay open / close */
+const overlay = document.getElementById("overlay");
+const openSignup = document.getElementById("openSignup");
+const closeOverlay = document.getElementById("closeOverlay");
+openSignup.addEventListener("click",()=>{overlay.style.display="flex";});
+closeOverlay.addEventListener("click",()=>{overlay.style.display="none";});
+
+/* countdown */
+const countdown = document.getElementById("countdown");
+const launchDate = new Date("2025-12-30T22:00:00").getTime();
+function updateCountdown(){
+ const now=new Date().getTime();
+ const dist=launchDate-now;
+ if(dist<0){countdown.innerHTML="00 : 00 : 00 : 00";return;}
+ const d=Math.floor(dist/(1000*60*60*24));
+ const h=Math.floor((dist%(1000*60*60*24))/(1000*60*60));
+ const m=Math.floor((dist%(1000*60*60))/(1000*60));
+ const s=Math.floor((dist%(1000*60))/1000);
+ countdown.innerHTML=`${String(d).padStart(2,'0')} : ${String(h).padStart(2,'0')} : ${String(m).padStart(2,'0')} : ${String(s).padStart(2,'0')}`;
+}
+setInterval(updateCountdown,1000);
+
+const accessBtn = document.getElementById("accessBtn");
+accessBtn.addEventListener("click",()=>{window.location.href="chamber.html";});
+</script>
+
+</body>
+</html>

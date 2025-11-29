@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELTRIX // Signal</title>
+<style>
+    body {
+        margin: 0;
+        background: #f5f5f5;
+        color: #0f172a;
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        opacity:0;
+        animation: fadeIn 1.5s ease forwards;
+    }
+    @keyframes fadeIn { to { opacity:1; } }
+
+    /* Clean vertical spine */
+    .beam {
+        position:absolute;
+        width:2px;
+        height:80vh;
+        left:50%;
+        transform:translateX(-50%);
+        background:linear-gradient(
+            to bottom,
+            rgba(0,0,0,0) 0%,
+            rgba(180,200,220,0.9) 35%,
+            rgba(0,0,0,0) 100%
+        );
+        opacity:0;
+        animation:beamFade 1.5s ease forwards;
+    }
+    @keyframes beamFade { to { opacity:1; } }
+
+    .logo {
+        position:absolute;
+        top:18%;
+        left:50%;
+        transform:translateX(-50%);
+        letter-spacing:0.45rem;
+        font-size:1.7rem;
+        font-weight:700;
+        color:#1f2933;
+        text-shadow:
+          0 1px 0 #ffffff,
+          0 2px 2px rgba(0,0,0,0.18);
+        z-index:1;
+    }
+
+    .message {
+        position:absolute;
+        text-align:center;
+        letter-spacing:3px;
+        font-size:0.95rem;
+        opacity:0;
+        transition:opacity 1.5s ease;
+        color:#1f2933;
+        z-index:1;
+        width:100%;
+    }
+    #msg1 { top:45%; }
+    #msg2 { top:60%; }
+
+    .tune-btn {
+        position:absolute;
+        bottom:12%;
+        padding:14px 32px;
+        font-size:0.9rem;
+        letter-spacing:2px;
+        background:transparent;
+        border:1px solid #1f2933;
+        color:#1f2933;
+        cursor:pointer;
+        opacity:0;
+        transition:opacity 1.5s ease, background 0.2s ease, color 0.2s ease;
+        z-index:1;
+    }
+    .tune-btn:hover {
+        background:rgba(15,23,42,0.06);
+        color:#0b1724;
+    }
+</style>
+</head>
+<body>
+
+<div class="beam"></div>
+
+<div class="logo">VELTRIX</div>
+
+<div class="message" id="msg1">SIGNAL ESTABLISHING...</div>
+<div class="message" id="msg2">STAND BY.</div>
+<button class="tune-btn" id="tuneBtn">CONNECT</button>
+
+<script>
+setTimeout(()=>{ document.getElementById('msg1').style.opacity = 1; },1500);
+setTimeout(()=>{ document.getElementById('msg2').style.opacity = 1; },3200);
+setTimeout(()=>{ document.getElementById('tuneBtn').style.opacity = 1; },5000);
+
+document.getElementById('tuneBtn').addEventListener("click", ()=>{
+    window.location.href="gate2.html";
+});
+</script>
+
+</body>
+</html>
